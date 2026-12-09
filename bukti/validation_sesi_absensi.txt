@@ -1,0 +1,92 @@
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    title: 'Sesi Absensi',
+    required: [
+      '_id',
+      'jadwal_id',
+      'pertemuan_ke',
+      'tipe_kelas',
+      'qr',
+      'waktu_mulai',
+      'waktu_berakhir',
+      'is_active'
+    ],
+    properties: {
+      _id: {
+        bsonType: 'string'
+      },
+      jadwal_id: {
+        bsonType: 'string'
+      },
+      pertemuan_ke: {
+        bsonType: 'int',
+        minimum: 1,
+        maximum: 16
+      },
+      topik: {
+        bsonType: 'string'
+      },
+      tipe_kelas: {
+        'enum': [
+          'offline',
+          'online'
+        ]
+      },
+      lokasi: {
+        bsonType: 'object',
+        required: [
+          'type',
+          'coordinates'
+        ],
+        properties: {
+          type: {
+            'enum': [
+              'Point'
+            ]
+          },
+          coordinates: {
+            bsonType: 'array',
+            minItems: 2,
+            maxItems: 2,
+            items: {
+              bsonType: 'number'
+            }
+          }
+        }
+      },
+      link_daring: {
+        bsonType: 'string'
+      },
+      qr: {
+        bsonType: 'object',
+        required: [
+          'token',
+          'dibuat',
+          'kadaluarsa'
+        ],
+        properties: {
+          token: {
+            bsonType: 'string',
+            pattern: '^SESI-[0-9A-F]{8}$'
+          },
+          dibuat: {
+            bsonType: 'date'
+          },
+          kadaluarsa: {
+            bsonType: 'date'
+          }
+        }
+      },
+      waktu_mulai: {
+        bsonType: 'date'
+      },
+      waktu_berakhir: {
+        bsonType: 'date'
+      },
+      is_active: {
+        bsonType: 'bool'
+      }
+    }
+  }
+}

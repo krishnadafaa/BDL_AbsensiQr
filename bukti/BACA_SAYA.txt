@@ -1,0 +1,3 @@
+Folder ini berisi bukti pengerjaan:
+- 01_schema_output.txt s.d. 06_pengujian_output.txt  (dibuat otomatis oleh jalankan_semua.sh)
+- Tambahkan screenshot: ping klaster Atlas, daftar koleksi di Atlas, tab Indexes, dan hasil explain.

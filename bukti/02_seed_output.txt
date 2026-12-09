@@ -1,0 +1,8 @@
+=== HASIL countDocuments ===
+mata_kuliah     : 30
+dosen           : 30
+mahasiswa       : 300
+jadwal_kuliah   : 40
+sesi_absensi    : 240
+absensi         : 6000
+Selesai 02_seed.js (benih = 20261208)

@@ -1,0 +1,115 @@
+Jumlah dokumen absensi: 6001
+
+================ SEBELUM INDEKS ================
+[
+  {
+    query: 'Q1 (ESR) jadwal J007, status hadir, angkatan>=2024, urut tanggal terbaru',
+    tahap: 'SORT <- COLLSCAN',
+    nReturned: 20,
+    totalKeysExamined: 0,
+    totalDocsExamined: 6001,
+    waktu_3x_ms: [
+      6,
+      6,
+      6
+    ],
+    median_ms: 6
+  },
+  {
+    query: 'Q2 (UNIK) cek apakah 2508561047 sudah absen di sesi S0105 (dipakai saat scan QR)',
+    tahap: 'LIMIT <- COLLSCAN',
+    nReturned: 1,
+    totalKeysExamined: 0,
+    totalDocsExamined: 2601,
+    waktu_3x_ms: [
+      3,
+      3,
+      3
+    ],
+    median_ms: 3
+  },
+  {
+    query: 'Q3 riwayat kehadiran mahasiswa 2508561047 urut tanggal terbaru',
+    tahap: 'SORT <- COLLSCAN',
+    nReturned: 18,
+    totalKeysExamined: 0,
+    totalDocsExamined: 6001,
+    waktu_3x_ms: [
+      6,
+      6,
+      6
+    ],
+    median_ms: 6
+  }
+]
+
+================ MEMBUAT 4 INDEKS ================
+idx_esr_jadwal_status_tanggal_angkatan
+uniq_sesi_nim
+idx_nim_tanggal
+idx_multikey_mahasiswa_ids
+
+================ SESUDAH INDEKS ================
+[
+  {
+    query: 'Q1 (ESR) jadwal J007, status hadir, angkatan>=2024, urut tanggal terbaru',
+    tahap: 'LIMIT <- FETCH <- IXSCAN',
+    nReturned: 20,
+    totalKeysExamined: 23,
+    totalDocsExamined: 20,
+    waktu_3x_ms: [
+      1,
+      0,
+      0
+    ],
+    median_ms: 0
+  },
+  {
+    query: 'Q2 (UNIK) cek apakah 2508561047 sudah absen di sesi S0105 (dipakai saat scan QR)',
+    tahap: 'LIMIT <- FETCH <- IXSCAN',
+    nReturned: 1,
+    totalKeysExamined: 1,
+    totalDocsExamined: 1,
+    waktu_3x_ms: [
+      2,
+      0,
+      0
+    ],
+    median_ms: 0
+  },
+  {
+    query: 'Q3 riwayat kehadiran mahasiswa 2508561047 urut tanggal terbaru',
+    tahap: 'FETCH <- IXSCAN',
+    nReturned: 18,
+    totalKeysExamined: 18,
+    totalDocsExamined: 18,
+    waktu_3x_ms: [
+      0,
+      0,
+      0
+    ],
+    median_ms: 0
+  }
+]
+
+================ RINGKASAN PERBANDINGAN ================
+Q1 (ESR) jadwal J007, status hadir, angkatan>=2024, urut tanggal terbaru
+   Sebelum: SORT <- COLLSCAN | docsExamined=6001 | nReturned=20 | median=6 ms
+   Sesudah: LIMIT <- FETCH <- IXSCAN | docsExamined=20 | nReturned=20 | median=0 ms
+Q2 (UNIK) cek apakah 2508561047 sudah absen di sesi S0105 (dipakai saat scan QR)
+   Sebelum: LIMIT <- COLLSCAN | docsExamined=2601 | nReturned=1 | median=3 ms
+   Sesudah: LIMIT <- FETCH <- IXSCAN | docsExamined=1 | nReturned=1 | median=0 ms
+Q3 riwayat kehadiran mahasiswa 2508561047 urut tanggal terbaru
+   Sebelum: SORT <- COLLSCAN | docsExamined=6001 | nReturned=18 | median=6 ms
+   Sesudah: FETCH <- IXSCAN | docsExamined=18 | nReturned=18 | median=0 ms
+
+================ BUKTI INDEKS MULTIKEY ================
+{
+  query: 'jadwal yang diikuti 2508561047',
+  tahap: 'FETCH <- IXSCAN',
+  indeks: 'idx_multikey_mahasiswa_ids',
+  isMultiKey: true,
+  nReturned: 3
+}
+
+Selesai 05_indeks_explain.js

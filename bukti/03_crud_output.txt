@@ -1,0 +1,194 @@
+
+--- [C1] insertOne: mendaftarkan mahasiswa baru angkatan 2026 ---
+{
+  acknowledged: true,
+  insertedId: '2608561001'
+}
+
+--- [C2] insertMany: menambah 3 mata kuliah pilihan baru ---
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': 'IF9001',
+    '1': 'IF9002',
+    '2': 'IF9003'
+  }
+}
+
+--- [C3] upsert: mahasiswa scan QR di sesi S0001 (dibuat jika belum ada, diperbarui jika sudah) ---
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b17d0d34319b07f726ac7cc'),
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+
+--- [R1] Perbandingan ($gte): mahasiswa angkatan >= 2024 (3 contoh + jumlah) ---
+{
+  jumlah: 151,
+  contoh: [
+    {
+      _id: '2408561001',
+      nama_lengkap: 'Ni Komang Mahendra Budi',
+      angkatan: 2024
+    },
+    {
+      _id: '2508561001',
+      nama_lengkap: 'Ni Luh Pratama Putri',
+      angkatan: 2025
+    },
+    {
+      _id: '2408561002',
+      nama_lengkap: 'Ni Putu Pratama Pratama',
+      angkatan: 2024
+    }
+  ]
+}
+
+--- [R2] Logika ($or + kondisi lain): absensi alfa ATAU terlambat pada jadwal J001 ---
+{
+  jumlah: 42
+}
+
+--- [R3] Array ($all): jadwal yang diikuti BERSAMA oleh dua mahasiswa 2308561033 & 2408561041 ---
+[
+  {
+    _id: 'J001',
+    mata_kuliah: {
+      nama_mk: 'Algoritma dan Pemrograman'
+    },
+    hari: 'Jumat'
+  },
+  {
+    _id: 'J006',
+    mata_kuliah: {
+      nama_mk: 'Pemrograman Berorientasi Objek'
+    },
+    hari: 'Rabu'
+  }
+]
+
+--- [R4] $regex: mahasiswi (nama diawali 'Ni ') — 5 contoh ---
+[
+  {
+    _id: '2208561001',
+    nama_lengkap: 'Ni Luh Wulandari Krisna'
+  },
+  {
+    _id: '2308561001',
+    nama_lengkap: 'Ni Komang Arya Mahendra'
+  },
+  {
+    _id: '2408561001',
+    nama_lengkap: 'Ni Komang Mahendra Budi'
+  },
+  {
+    _id: '2508561001',
+    nama_lengkap: 'Ni Luh Pratama Putri'
+  },
+  {
+    _id: '2208561002',
+    nama_lengkap: 'Ni Luh Laksmi Budi'
+  }
+]
+
+--- [R5] Notasi titik: mencari sesi dari token QR yang di-scan (qr.token) ---
+{
+  _id: 'S0001',
+  jadwal_id: 'J001',
+  pertemuan_ke: 1,
+  qr: {
+    kadaluarsa: ISODate('2026-09-11T02:15:00.000Z')
+  }
+}
+
+--- [R6] Proyeksi + sort + limit: 5 jadwal hari Senin paling pagi ---
+[
+  {
+    _id: 'J007',
+    mata_kuliah: {
+      nama_mk: 'Sistem Operasi'
+    },
+    kelas: 'A',
+    jam_mulai: '07:30',
+    ruang: 'R408'
+  },
+  {
+    _id: 'J020',
+    mata_kuliah: {
+      nama_mk: 'Arsitektur Komputer'
+    },
+    kelas: 'B',
+    jam_mulai: '10:00',
+    ruang: 'R308'
+  },
+  {
+    _id: 'J011',
+    mata_kuliah: {
+      nama_mk: 'Interaksi Manusia dan Komputer'
+    },
+    kelas: 'E',
+    jam_mulai: '13:00',
+    ruang: 'R208'
+  },
+  {
+    _id: 'J031',
+    mata_kuliah: {
+      nama_mk: 'Algoritma dan Pemrograman'
+    },
+    kelas: 'A',
+    jam_mulai: '15:30',
+    ruang: 'R306'
+  }
+]
+
+--- [U1] $set: memperbarui nomor HP mahasiswa baru (field bersarang) ---
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+--- [U2] $inc: menambah SKS mata kuliah IF9002 sebanyak 1 ---
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+--- [U3] Operator array $addToSet: mendaftarkan mahasiswa baru ke jadwal J001 ---
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+--- [U4] updateMany: menandai semua absensi izin/sakit sudah diverifikasi ---
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 704,
+  modifiedCount: 704,
+  upsertedCount: 0
+}
+
+--- [D1] deleteOne: menghapus mata kuliah IF9003 yang batal dibuka ---
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+--- [D2] deleteMany: menghapus mata kuliah pilihan semester 7 yang dibuat untuk uji ---
+{
+  acknowledged: true,
+  deletedCount: 2
+}
+
+Selesai 03_crud.js

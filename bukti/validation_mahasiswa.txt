@@ -1,0 +1,77 @@
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    title: 'Mahasiswa',
+    required: [
+      '_id',
+      'nama_lengkap',
+      'program_studi',
+      'angkatan',
+      'kelas',
+      'akun'
+    ],
+    properties: {
+      _id: {
+        bsonType: 'string',
+        pattern: '^[0-9]{10}$',
+        description: 'NIM 10 digit'
+      },
+      nama_lengkap: {
+        bsonType: 'string',
+        minLength: 3
+      },
+      program_studi: {
+        bsonType: 'string'
+      },
+      angkatan: {
+        bsonType: 'int',
+        minimum: 2015,
+        maximum: 2030
+      },
+      kelas: {
+        'enum': [
+          'A',
+          'B',
+          'C',
+          'D',
+          'E',
+          'F'
+        ]
+      },
+      kontak: {
+        bsonType: 'object',
+        properties: {
+          email: {
+            bsonType: 'string',
+            pattern: '^[^@\\s]+@[^@\\s]+$'
+          },
+          hp: {
+            bsonType: 'string'
+          }
+        }
+      },
+      akun: {
+        bsonType: 'object',
+        required: [
+          'username',
+          'password_hash',
+          'role'
+        ],
+        properties: {
+          username: {
+            bsonType: 'string'
+          },
+          password_hash: {
+            bsonType: 'string',
+            minLength: 20
+          },
+          role: {
+            'enum': [
+              'mahasiswa'
+            ]
+          }
+        }
+      }
+    }
+  }
+}

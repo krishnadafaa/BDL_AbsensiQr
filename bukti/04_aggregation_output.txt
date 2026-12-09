@@ -1,0 +1,328 @@
+
+=== P1. 10 mahasiswa dengan persentase kehadiran tertinggi semester ini ===
+[
+  {
+    nama: 'Ni Putu Budi Gita',
+    total: 24,
+    hadir: 24,
+    nim: '2208561005',
+    persen: 100
+  },
+  {
+    nama: 'Ni Putu Wulandari Krisna',
+    total: 6,
+    hadir: 6,
+    nim: '2208561014',
+    persen: 100
+  },
+  {
+    nama: 'Ni Wayan Pradnyana Dharma',
+    total: 6,
+    hadir: 6,
+    nim: '2208561041',
+    persen: 100
+  },
+  {
+    nama: 'I Wayan Candra Putra',
+    total: 18,
+    hadir: 18,
+    nim: '2208561053',
+    persen: 100
+  },
+  {
+    nama: 'Ni Kadek Adi Budi',
+    total: 6,
+    hadir: 6,
+    nim: '2208561059',
+    persen: 100
+  },
+  {
+    nama: 'Ni Putu Gita Dharma',
+    total: 18,
+    hadir: 18,
+    nim: '2208561061',
+    persen: 100
+  },
+  {
+    nama: 'I Wayan Agung Kusuma',
+    total: 6,
+    hadir: 6,
+    nim: '2208561064',
+    persen: 100
+  },
+  {
+    nama: 'I Gede Bagus Yoga',
+    total: 6,
+    hadir: 6,
+    nim: '2208561069',
+    persen: 100
+  },
+  {
+    nama: 'I Gede Gita Putra',
+    total: 6,
+    hadir: 6,
+    nim: '2208561075',
+    persen: 100
+  },
+  {
+    nama: 'Ni Kadek Wira Sari',
+    total: 30,
+    hadir: 30,
+    nim: '2308561012',
+    persen: 100
+  }
+]
+
+=== P2. Mahasiswa terancam tidak boleh UAS (kehadiran < 75%) + email untuk dihubungi ===
+[
+  {
+    persen: 16.7,
+    nim: '2508561040',
+    nama: 'Ni Kadek Saraswati Ayu',
+    email: '2508561040@student.unud.ac.id'
+  },
+  {
+    persen: 33.3,
+    nim: '2208561003',
+    nama: 'I Gede Wulandari Sari',
+    email: '2208561003@student.unud.ac.id'
+  },
+  {
+    persen: 33.3,
+    nim: '2408561071',
+    nama: 'I Nyoman Sari Ayu',
+    email: '2408561071@student.unud.ac.id'
+  },
+  {
+    persen: 41.7,
+    nim: '2208561031',
+    nama: 'Ni Kadek Yoga Indra',
+    email: '2208561031@student.unud.ac.id'
+  },
+  {
+    persen: 41.7,
+    nim: '2508561055',
+    nama: 'I Made Adi Gita',
+    email: '2508561055@student.unud.ac.id'
+  },
+  {
+    persen: 44.4,
+    nim: '2408561001',
+    nama: 'Ni Komang Mahendra Budi',
+    email: '2408561001@student.unud.ac.id'
+  },
+  {
+    persen: 44.4,
+    nim: '2408561067',
+    nama: 'I Putu Budi Wulandari',
+    email: '2408561067@student.unud.ac.id'
+  },
+  {
+    persen: 45.8,
+    nim: '2308561040',
+    nama: 'Ni Komang Surya Eka',
+    email: '2308561040@student.unud.ac.id'
+  },
+  {
+    persen: 46.7,
+    nim: '2308561045',
+    nama: 'I Putu Kusuma Mahendra',
+    email: '2308561045@student.unud.ac.id'
+  },
+  {
+    persen: 50,
+    nim: '2208561009',
+    nama: 'Ni Luh Indra Candra',
+    email: '2208561009@student.unud.ac.id'
+  },
+  {
+    persen: 50,
+    nim: '2208561036',
+    nama: 'Ni Wayan Dharma Saraswati',
+    email: '2208561036@student.unud.ac.id'
+  },
+  {
+    persen: 50,
+    nim: '2208561071',
+    nama: 'Ni Wayan Rasya Laksmi',
+    email: '2208561071@student.unud.ac.id'
+  },
+  {
+    persen: 50,
+    nim: '2208561072',
+    nama: 'Ni Putu Laksmi Pratama',
+    email: '2208561072@student.unud.ac.id'
+  },
+  {
+    persen: 50,
+    nim: '2308561019',
+    nama: 'Ni Putu Surya Saraswati',
+    email: '2308561019@student.unud.ac.id'
+  },
+  {
+    persen: 50,
+    nim: '2308561036',
+    nama: 'Ni Kadek Kusuma Pratama',
+    email: '2308561036@student.unud.ac.id'
+  }
+]
+
+=== P3. 5 mata kuliah dengan tingkat alfa tertinggi ===
+[
+  {
+    total: 150,
+    alfa: 28,
+    mata_kuliah: 'Data Mining',
+    persen_alfa: 18.7
+  },
+  {
+    total: 150,
+    alfa: 27,
+    mata_kuliah: 'Interaksi Manusia dan Komputer',
+    persen_alfa: 18
+  },
+  {
+    total: 150,
+    alfa: 24,
+    mata_kuliah: 'Metodologi Penelitian',
+    persen_alfa: 16
+  },
+  {
+    total: 150,
+    alfa: 24,
+    mata_kuliah: 'Pengolahan Citra Digital',
+    persen_alfa: 16
+  },
+  {
+    total: 300,
+    alfa: 46,
+    mata_kuliah: 'Basis Data',
+    persen_alfa: 15.3
+  }
+]
+
+=== P4. Perbandingan kehadiran kelas online vs offline ===
+[
+  {
+    total: 4376,
+    tipe_kelas: 'offline',
+    persen_hadir: 77.1,
+    persen_terlambat: 12.3
+  },
+  {
+    total: 1625,
+    tipe_kelas: 'online',
+    persen_hadir: 75.3,
+    persen_terlambat: 12.6
+  }
+]
+
+=== P5. Rekap beban mengajar 10 dosen teratas ===
+[
+  {
+    _id: 'I Gusti Ngurah Pradnyana Fajar, S.Kom., M.Cs.',
+    jumlah_kelas: 4,
+    total_sks: 12,
+    total_sesi: 24,
+    total_mahasiswa: 100
+  },
+  {
+    _id: 'Ida Bagus Kusuma Arya, S.Si., M.Kom.',
+    jumlah_kelas: 3,
+    total_sks: 9,
+    total_sesi: 18,
+    total_mahasiswa: 76
+  },
+  {
+    _id: 'I Gusti Ngurah Wira Wulandari, S.Si., M.Kom.',
+    jumlah_kelas: 3,
+    total_sks: 8,
+    total_sesi: 18,
+    total_mahasiswa: 75
+  },
+  {
+    _id: 'Ida Bagus Mahendra Putri, S.Kom., M.Cs.',
+    jumlah_kelas: 3,
+    total_sks: 8,
+    total_sesi: 18,
+    total_mahasiswa: 75
+  },
+  {
+    _id: 'I Gusti Agung Eka Kusuma, S.Kom., M.Kom.',
+    jumlah_kelas: 2,
+    total_sks: 7,
+    total_sesi: 12,
+    total_mahasiswa: 50
+  },
+  {
+    _id: 'Ni Luh Indra Mahendra, S.T., M.T.',
+    jumlah_kelas: 3,
+    total_sks: 7,
+    total_sesi: 18,
+    total_mahasiswa: 75
+  },
+  {
+    _id: 'I Made Candra Kusuma, S.Si., M.Kom.',
+    jumlah_kelas: 2,
+    total_sks: 6,
+    total_sesi: 12,
+    total_mahasiswa: 50
+  },
+  {
+    _id: 'Anak Agung Wulandari Wira, S.T., M.T.',
+    jumlah_kelas: 2,
+    total_sks: 5,
+    total_sesi: 12,
+    total_mahasiswa: 50
+  },
+  {
+    _id: 'I Gusti Agung Budi Ayu, S.Kom., M.Cs.',
+    jumlah_kelas: 2,
+    total_sks: 5,
+    total_sesi: 12,
+    total_mahasiswa: 50
+  },
+  {
+    _id: 'I Gusti Ngurah Krisna Ayu, S.Kom., M.Kom.',
+    jumlah_kelas: 2,
+    total_sks: 5,
+    total_sesi: 12,
+    total_mahasiswa: 50
+  }
+]
+
+=== P6. Persentase keterlambatan per hari (dari mahasiswa yang scan QR) ===
+[
+  {
+    total: 696,
+    terlambat: 144,
+    hari: 'Rabu',
+    persen_terlambat: 20.7
+  },
+  {
+    total: 435,
+    terlambat: 75,
+    hari: 'Senin',
+    persen_terlambat: 17.2
+  },
+  {
+    total: 813,
+    terlambat: 129,
+    hari: 'Jumat',
+    persen_terlambat: 15.9
+  },
+  {
+    total: 1369,
+    terlambat: 206,
+    hari: 'Selasa',
+    persen_terlambat: 15
+  },
+  {
+    total: 1284,
+    terlambat: 191,
+    hari: 'Kamis',
+    persen_terlambat: 14.9
+  }
+]
+
+Selesai 04_aggregation.js

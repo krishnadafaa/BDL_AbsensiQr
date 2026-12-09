@@ -1,0 +1,16 @@
+{
+  _id: '2208561001',
+  nama_lengkap: 'Ni Luh Wulandari Krisna',
+  program_studi: 'Informatika',
+  angkatan: NumberInt('2022'),
+  kelas: 'F',
+  kontak: {
+    email: '2208561001@student.unud.ac.id',
+    hp: '080596132593'
+  },
+  akun: {
+    username: '2208561001',
+    password_hash: '$2y$10$jS3XaNlwfBNbSztITq/BkL9TfS09c8bkPtSWk/Ddx0HyUQLoYO2YW',
+    role: 'mahasiswa'
+  }
+}

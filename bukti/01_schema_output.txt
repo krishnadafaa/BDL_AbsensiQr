@@ -1,0 +1,19 @@
+=== MEMASANG VALIDATOR ===
+✔ Validator diperbarui : mahasiswa
+✔ Validator diperbarui : jadwal_kuliah
+✔ Validator diperbarui : sesi_absensi
+✔ Validator diperbarui : absensi
+✔ Koleksi sudah ada    : mata_kuliah
+✔ Koleksi sudah ada    : dosen
+
+=== UJI PENOLAKAN VALIDATOR ===
+[1] ✔ DITOLAK — angkatan bertipe string, seharusnya int | kode=121
+      rincian: [{"operatorName":"properties","propertiesNotSatisfied":[{"propertyName":"angkatan","details":[{"operatorName":"bsonType","specifiedAs":{"bsonType":"int"},"reason":"type did not match","consideredValue":"2024","consideredType":"string"}]}]}]
+[2] ✔ DITOLAK — status 'bolos' tidak ada dalam enum | kode=121
+      rincian: [{"operatorName":"properties","propertiesNotSatisfied":[{"propertyName":"status","details":[{"operatorName":"enum","specifiedAs":{"enum":["hadir","terlambat","izin","sakit","alfa"]},"reason":"value was not found in enum","consideredValue":"bolos"}]}]
+[3] ✔ DITOLAK — field wajib 'qr' tidak ada | kode=121
+      rincian: [{"operatorName":"required","specifiedAs":{"required":["_id","jadwal_id","pertemuan_ke","tipe_kelas","qr","waktu_mulai","waktu_berakhir","is_active"]},"missingProperties":["qr"]}]
+[4] ✔ DITOLAK — jam_mulai '25:00' tidak sesuai pola HH:MM | kode=121
+      rincian: [{"operatorName":"properties","propertiesNotSatisfied":[{"propertyName":"jam_mulai","details":[{"operatorName":"pattern","specifiedAs":{"pattern":"^([01][0-9]|2[0-3]):[0-5][0-9]$"},"reason":"regular expression did not match","consideredValue":"25:00"
+
+Selesai 01_schema.js

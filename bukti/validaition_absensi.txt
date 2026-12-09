@@ -1,0 +1,94 @@
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    title: 'Absensi',
+    required: [
+      'sesi_id',
+      'jadwal_id',
+      'mahasiswa',
+      'status',
+      'tanggal_sesi',
+      'metode'
+    ],
+    properties: {
+      sesi_id: {
+        bsonType: 'string'
+      },
+      jadwal_id: {
+        bsonType: 'string'
+      },
+      mahasiswa: {
+        bsonType: 'object',
+        required: [
+          'nim',
+          'nama',
+          'angkatan'
+        ],
+        properties: {
+          nim: {
+            bsonType: 'string',
+            pattern: '^[0-9]{10}$'
+          },
+          nama: {
+            bsonType: 'string'
+          },
+          angkatan: {
+            bsonType: 'int'
+          },
+          kelas: {
+            'enum': [
+              'A',
+              'B',
+              'C',
+              'D',
+              'E',
+              'F'
+            ]
+          }
+        }
+      },
+      status: {
+        'enum': [
+          'hadir',
+          'terlambat',
+          'izin',
+          'sakit',
+          'alfa'
+        ]
+      },
+      tanggal_sesi: {
+        bsonType: 'date'
+      },
+      waktu_absen: {
+        bsonType: [
+          'date',
+          'null'
+        ]
+      },
+      metode: {
+        'enum': [
+          'qr',
+          'manual'
+        ]
+      },
+      perangkat: {
+        bsonType: 'object',
+        properties: {
+          os: {
+            'enum': [
+              'Android',
+              'iOS'
+            ]
+          },
+          jarak_meter: {
+            bsonType: 'number',
+            minimum: 0
+          }
+        }
+      },
+      keterangan: {
+        bsonType: 'string'
+      }
+    }
+  }
+}

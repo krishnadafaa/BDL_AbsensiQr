@@ -1,0 +1,20 @@
+================ KASUS UJI POSITIF ================
+✅ P01 [positif] Jumlah data: absensi >= 1.000 dan koleksi lain >= 30
+✅ P02 [positif] Validator $jsonSchema aktif (strict, error) pada 4 koleksi
+✅ P03 [positif] Dokumen absensi yang valid diterima validator
+✅ P04 [positif] Keempat indeks wajib tersedia
+✅ P05 [positif] Integritas referensial: tidak ada absensi dengan sesi_id yatim
+✅ P06 [positif] Konsistensi N:M: setiap mahasiswa yang absen terdaftar di mahasiswa_ids jadwalnya
+✅ P07 [positif] Upsert scan QR bersifat idempoten (dijalankan 2x tetap 1 dokumen)
+✅ P08 [positif] Query cek absen ganda memakai IXSCAN dan hanya memeriksa <= 1 dokumen
+✅ P09 [positif] Aggregation persentase kehadiran menghasilkan nilai 0-100
+✅ P10 [positif] $lookup jadwal mengembalikan nama mata kuliah untuk setiap absensi
+✅ P11 [positif] Konsistensi waktu: waktu_absen terisi hanya untuk hadir/terlambat
+
+================ KASUS UJI NEGATIF ================
+✅ N01 [negatif] Status di luar enum ('bolos') ditolak validator (kode 121)
+✅ N02 [negatif] Absensi tanpa field wajib 'mahasiswa' ditolak validator (kode 121)
+✅ N03 [negatif] Sesi dengan pertemuan_ke bertipe string ditolak validator (kode 121)
+✅ N04 [negatif] Absen ganda (sesi + NIM sama) ditolak indeks unik (kode 11000)
+
+================ HASIL: 15 kasus | 15 lulus | 0 gagal ================

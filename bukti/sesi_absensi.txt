@@ -1,0 +1,22 @@
+{
+  _id: 'S0001',
+  jadwal_id: 'J001',
+  pertemuan_ke: NumberInt('1'),
+  topik: 'Pertemuan 1: review materi',
+  tipe_kelas: 'offline',
+  qr: {
+    token: 'SESI-0586029F',
+    dibuat: ISODate('2026-09-11T02:00:00.000Z'),
+    kadaluarsa: ISODate('2026-09-11T02:15:00.000Z')
+  },
+  waktu_mulai: ISODate('2026-09-11T02:00:00.000Z'),
+  waktu_berakhir: ISODate('2026-09-11T04:30:00.000Z'),
+  is_active: false,
+  lokasi: {
+    type: 'Point',
+    coordinates: [
+      Double('115.165552'),
+      Double('-8.798399')
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  _id: 'IF2101',
+  nama_mk: 'Algoritma dan Pemrograman',
+  sks: NumberInt('3'),
+  semester: NumberInt('5'),
+  kategori: 'wajib',
+  topik: [
+    'studi kasus',
+    'review materi',
+    'presentasi',
+    'proyek'
+  ]
+}
